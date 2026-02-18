@@ -1,0 +1,313 @@
+/* Base (limpo do template do Vite) */
+:root {
+  color-scheme: light;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* App */
+.app {
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Top toolbar (título + botões) */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.toolbar h2 {
+  margin: 0;
+}
+
+/* Controls (busca + ordenação) */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0 14px;
+}
+
+.search {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.sortSelect {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  min-width: 190px;
+}
+
+/* Status chips (dashboard) */
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.chip {
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chipActive {
+  border-color: #222;
+}
+
+.chipCount {
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Form */
+.form {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #222;
+}
+
+/* Feedback */
+.hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b00020;
+}
+
+.error {
+  margin: 10px 0 0;
+  color: #b00020;
+  font-size: 14px;
+}
+
+/* Form actions */
+.actions {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.link {
+  border: none;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sortSelect {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* LeadCard */
+.leadCard {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  background: #fff;
+}
+
+.leadName {
+  font-size: 16px;
+}
+
+.leadEmail {
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.leadFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.leadActions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons (ghost) */
+.btnGhost {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.btnGhost:hover {
+  border-color: #222;
+}
+
+/* Badge base */
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Badges por status (leve diferença visual sem inventar paleta) */
+.badge-Novo {
+  border-color: #bbb;
+}
+
+.badge-Em-contato {
+  border-color: #888;
+}
+
+.badge-Qualificado {
+  border-color: #444;
+}
+
+.badge-Fechado {
+  border-color: #222;
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal {
+  width: min(860px, 100%);
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #eee;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  padding: 14px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 12px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 16px;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Chips mais clean */
+.chipActive {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.chipCount {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.chip:not(.chipActive) .chipCount {
+  border-color: #ddd;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
